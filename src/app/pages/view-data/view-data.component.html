@@ -1,0 +1,285 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-gray-100 px-4 py-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- HEADER -->
+        <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-8 mb-8">
+
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-800">
+                        Histórico de Inspeções
+                    </h1>
+
+                    <p class="text-gray-500 mt-2 text-lg">
+                        Equipamento: <span class="font-semibold text-gray-700">AC-1023</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+
+                    <div class="bg-gray-100 rounded-2xl px-6 py-4 text-center">
+                        <p class="text-sm text-gray-500">
+                            Total de Inspeções
+                        </p>
+
+                        <h2 class="text-3xl font-bold text-azulEscuroJabil">
+                            12
+                        </h2>
+                    </div>
+
+                    <div class="bg-gray-100 rounded-2xl px-6 py-4 text-center">
+                        <p class="text-sm text-gray-500">
+                            Última Inspeção
+                        </p>
+
+                        <h2 class="text-lg font-bold text-gray-800">
+                            02/05/2026
+                        </h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FILTROS -->
+        <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-6 mb-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+                <!-- BUSCA -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        Buscar inspeção
+                    </label>
+
+                    <input type="text" placeholder="Buscar por responsável..."
+                        class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+                </div>
+
+                <!-- DATA -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        Data
+                    </label>
+
+                    <input type="date"
+                        class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+                </div>
+
+                <!-- STATUS -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        Status
+                    </label>
+
+                    <select
+                        class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil">
+                        <option>Todos</option>
+                        <option>Operando Normalmente</option>
+                        <option>Necessita Manutenção</option>
+                        <option>Fora de Operação</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TABELA -->
+        <div class="bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden">
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full">
+
+                    <thead class="bg-azulEscuroJabil text-white">
+
+                        <tr>
+                            <th class="px-6 py-5 text-left text-sm font-semibold">
+                                Data
+                            </th>
+
+                            <th class="px-6 py-5 text-left text-sm font-semibold">
+                                Responsável
+                            </th>
+
+                            <th class="px-6 py-5 text-left text-sm font-semibold">
+                                Temperatura
+                            </th>
+
+                            <th class="px-6 py-5 text-left text-sm font-semibold">
+                                Status
+                            </th>
+
+                            <th class="px-6 py-5 text-left text-sm font-semibold">
+                                Observações
+                            </th>
+
+                            <th class="px-6 py-5 text-center text-sm font-semibold">
+                                Ações
+                            </th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody class="divide-y divide-gray-200">
+
+                        <tr *ngFor="let item of inspections" class="hover:bg-gray-50 transition">
+
+                            <td class="px-6 py-5 font-medium text-gray-700">
+                                {{ item.date }}
+                            </td>
+
+                            <td class="px-6 py-5 text-gray-600">
+                                {{ item.responsible }}
+                            </td>
+
+                            <td class="px-6 py-5 text-gray-600">
+                                {{ item.temperature }}
+                            </td>
+
+                            <td class="px-6 py-5">
+
+                                <span class="px-4 py-2 rounded-full text-sm font-semibold" [ngClass]="{
+          'bg-green-100 text-green-700': item.status === 'Operando Normalmente',
+          'bg-yellow-100 text-yellow-700': item.status === 'Necessita Manutenção',
+          'bg-red-100 text-red-700': item.status === 'Fora de Operação'
+        }">
+                                    {{ item.status }}
+                                </span>
+
+                            </td>
+
+                            <td class="px-6 py-5 text-gray-600">
+                                {{ item.observation }}
+                            </td>
+
+                            <td class="px-6 py-5 text-center">
+
+                                <button (click)="openDetails(item)"
+                                    class="px-4 py-2 rounded-lg bg-azulEscuroJabil hover:bg-azulMediumJabil transition text-white font-medium">
+                                    Detalhes
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL DETALHES -->
+<div
+  *ngIf="selectedInspection"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4"
+>
+
+  <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden animate-fadeIn">
+
+    <!-- HEADER -->
+    <div class="bg-azulEscuroJabil px-8 py-6 flex items-center justify-between">
+
+      <div>
+        <h2 class="text-3xl font-bold text-white">
+          Detalhes da Inspeção
+        </h2>
+
+        <p class="text-gray-200 mt-1">
+          {{ selectedInspection.date }}
+        </p>
+      </div>
+
+      <button
+        (click)="closeDetails()"
+        class="text-white text-3xl hover:scale-110 transition"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <!-- BODY -->
+    <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <div class="bg-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500 mb-1">Responsável</p>
+        <h3 class="text-xl font-semibold text-gray-800">
+          {{ selectedInspection.responsible }}
+        </h3>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500 mb-1">Temperatura</p>
+        <h3 class="text-xl font-semibold text-gray-800">
+          {{ selectedInspection.temperature }}
+        </h3>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500 mb-1">Modelo</p>
+        <h3 class="text-xl font-semibold text-gray-800">
+          {{ selectedInspection.model }}
+        </h3>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500 mb-1">Fabricante</p>
+        <h3 class="text-xl font-semibold text-gray-800">
+          {{ selectedInspection.manufacturer }}
+        </h3>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500 mb-1">BTUs</p>
+        <h3 class="text-xl font-semibold text-gray-800">
+          {{ selectedInspection.btus }}
+        </h3>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500 mb-1">Setor</p>
+        <h3 class="text-xl font-semibold text-gray-800">
+          {{ selectedInspection.sector }}
+        </h3>
+      </div>
+
+      <div class="md:col-span-2 bg-gray-100 rounded-2xl p-5">
+        <p class="text-sm text-gray-500 mb-1">Observações</p>
+        <p class="text-gray-700 leading-relaxed">
+          {{ selectedInspection.observation }}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="px-8 py-6 bg-gray-50 flex justify-end">
+
+      <button
+        (click)="closeDetails()"
+        class="px-6 py-3 rounded-xl bg-azulEscuroJabil text-white font-semibold hover:bg-azulMediumJabil transition"
+      >
+        Fechar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

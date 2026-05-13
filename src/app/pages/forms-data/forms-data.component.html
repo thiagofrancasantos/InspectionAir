@@ -1,0 +1,187 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+  <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden">
+
+    <!-- HEADER -->
+    <div class="bg-azulEscuroJabil px-10 py-8">
+      <h1 class="text-4xl font-bold text-white">
+        Cadastro de Inspeção
+      </h1>
+
+      <p class="text-gray-200 mt-2 text-lg">
+        Preencha os dados da inspeção do ar-condicionado.
+      </p>
+    </div>
+
+    <!-- FORM -->
+    <form class="p-10">
+
+      <!-- INFORMAÇÕES DO EQUIPAMENTO -->
+      <div class="mb-10">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6 border-b pb-3">
+          Informações do Equipamento
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- TAG -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Tag do Equipamento
+            </label>
+
+            <input
+              type="text"
+              placeholder="Ex: AC-1023"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            />
+          </div>
+
+          <!-- MODELO -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Modelo
+            </label>
+
+            <input
+              type="text"
+              placeholder="Ex: Split Inverter"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            />
+          </div>
+
+          <!-- FABRICANTE -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Fabricante
+            </label>
+
+            <input
+              type="text"
+              placeholder="Ex: LG"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            />
+          </div>
+
+          <!-- CAPACIDADE -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Capacidade (BTUs)
+            </label>
+
+            <input
+              type="number"
+              placeholder="Ex: 12000"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DADOS DA INSPEÇÃO -->
+      <div class="mb-10">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6 border-b pb-3">
+          Dados da Inspeção
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- DATA -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Data da Inspeção
+            </label>
+
+            <input
+              type="date"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            />
+          </div>
+
+          <!-- RESPONSÁVEL -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Responsável
+            </label>
+
+            <input
+              type="text"
+              placeholder="Nome do técnico"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            />
+          </div>
+
+          <!-- STATUS -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Status do Equipamento
+            </label>
+
+            <select
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            >
+              <option>Selecione</option>
+              <option>Operando Normalmente</option>
+              <option>Necessita Manutenção</option>
+              <option>Fora de Operação</option>
+            </select>
+          </div>
+
+          <!-- TEMPERATURA -->
+          <div>
+            <label class="block text-gray-700 font-medium mb-2">
+              Temperatura de Saída (°C)
+            </label>
+
+            <input
+              type="number"
+              placeholder="Ex: 18"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+            />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- OBSERVAÇÕES -->
+      <div class="mb-10">
+
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6 border-b pb-3">
+          Observações
+        </h2>
+
+        <textarea
+          rows="5"
+          placeholder="Descreva observações da inspeção..."
+          class="w-full rounded-2xl border border-gray-300 px-4 py-4 resize-none focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
+        ></textarea>
+
+      </div>
+
+      <!-- BOTÕES -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-end">
+
+        <button
+          type="button"
+          class="px-8 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-100 transition"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="submit"
+          class="px-8 py-3 rounded-xl bg-azulEscuroJabil text-white font-semibold shadow-lg hover:bg-azulMediumJabil transition"
+        >
+          Salvar Inspeção
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
