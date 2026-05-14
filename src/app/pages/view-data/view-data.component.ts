@@ -20,6 +20,7 @@ export class ViewDataComponent {
     {
       date: '02/05/2026',
       responsible: 'Carlos Henrique',
+      tag: 'MS-ALP',
       temperature: '18°C',
       status: 'Operando Normalmente',
       observation: 'Equipamento funcionando corretamente.',
@@ -31,6 +32,7 @@ export class ViewDataComponent {
     {
       date: '15/04/2026',
       responsible: 'Mariana Souza',
+      tag: 'KP-345',
       temperature: '22°C',
       status: 'Necessita Manutenção',
       observation: 'Vazamento identificado próximo ao compressor.',
@@ -42,6 +44,7 @@ export class ViewDataComponent {
     {
       date: '28/03/2026',
       responsible: 'João Pedro',
+      tag: 'JG-762',
       temperature: '25°C',
       status: 'Fora de Operação',
       observation: 'Equipamento desligado para manutenção corretiva.',

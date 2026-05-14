@@ -5,7 +5,7 @@
     <div class="max-w-7xl mx-auto">
 
         <!-- HEADER -->
-        <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-8 mb-8">
+        <!-- <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-8 mb-8">
 
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
 
@@ -45,20 +45,23 @@
 
             </div>
 
-        </div>
+        </div> -->
 
         <!-- FILTROS -->
         <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-6 mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-6">
+                        Histórico de Inspeções
+                    </h1>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
                 <!-- BUSCA -->
                 <div>
                     <label class="block text-gray-700 font-medium mb-2">
-                        Buscar inspeção
+                        Buscar Equipamento
                     </label>
 
-                    <input type="text" placeholder="Buscar por responsável..."
+                    <input type="text" placeholder="Buscar por Tag..."
                         class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
                 </div>
 
@@ -110,7 +113,7 @@
                             </th>
 
                             <th class="px-6 py-5 text-left text-sm font-semibold">
-                                Temperatura
+                                Tag
                             </th>
 
                             <th class="px-6 py-5 text-left text-sm font-semibold">
@@ -141,7 +144,7 @@
                             </td>
 
                             <td class="px-6 py-5 text-gray-600">
-                                {{ item.temperature }}
+                                {{ item.tag }}
                             </td>
 
                             <td class="px-6 py-5">
@@ -225,9 +228,9 @@
       </div>
 
       <div class="bg-gray-100 rounded-2xl p-5">
-        <p class="text-sm text-gray-500 mb-1">Temperatura</p>
+        <p class="text-sm text-gray-500 mb-1">Tag</p>
         <h3 class="text-xl font-semibold text-gray-800">
-          {{ selectedInspection.temperature }}
+          {{ selectedInspection.tag }}
         </h3>
       </div>
 
