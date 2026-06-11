@@ -50,7 +50,7 @@
         <!-- FILTROS -->
         <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-6 mb-8">
             <h1 class="text-4xl font-bold text-gray-800 mb-6">
-                Histórico de Inspeções
+                Histórico de Manutenções
             </h1>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -229,25 +229,25 @@
             </div>
 
             <div class="bg-gray-100 rounded-2xl p-5">
-                <p class="text-sm text-gray-500 mb-1">Modelo</p>
+                <p class="text-sm text-gray-500 mb-1">Tipo</p>
                 <h3 class="text-xl font-semibold text-gray-800">
-                    {{ selectedInspection.modelo }}
+                    {{ selectedInspection.tipo }}
                 </h3>
             </div>
 
             <div class="bg-gray-100 rounded-2xl p-5">
-                <p class="text-sm text-gray-500 mb-1">Fabricante</p>
+                <p class="text-sm text-gray-500 mb-1">Localização</p>
                 <h3 class="text-xl font-semibold text-gray-800">
-                    {{ selectedInspection.fabricante }}
+                    {{ selectedInspection.localizacao }}
                 </h3>
             </div>
 
-            <div class="bg-gray-100 rounded-2xl p-5">
+            <!-- <div class="bg-gray-100 rounded-2xl p-5">
                 <p class="text-sm text-gray-500 mb-1">BTUs</p>
                 <h3 class="text-xl font-semibold text-gray-800">
                     {{ selectedInspection.capacidade }}
                 </h3>
-            </div>
+            </div> -->
 
             <div class="bg-gray-100 rounded-2xl p-5">
                 <p class="text-sm text-gray-500 mb-1">Status</p>

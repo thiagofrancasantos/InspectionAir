@@ -40,36 +40,36 @@
             </p>
           </div>
 
-          <!-- MODELO -->
+          <!-- TIPO -->
           <div>
             <label class="block text-gray-700 font-medium mb-2">
-              Modelo
+              Tipo
             </label>
 
-            <input type="text" formControlName="modelo" placeholder="Ex: Split Inverter"
+            <input type="text" formControlName="tipo" placeholder="Ex: Quadro elétrico"
               class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
-            <p *ngIf="form.controls['modelo']?.invalid && form.controls['modelo']?.touched"
+            <p *ngIf="form.controls['tipo']?.invalid && form.controls['tipo']?.touched"
               class="text-xs text-red-400 mt-2">
-              Modelo é obrigatório
+              Tipo é obrigatório
             </p>
           </div>
 
           <!-- FABRICANTE -->
           <div>
             <label class="block text-gray-700 font-medium mb-2">
-              Fabricante
+              Localização
             </label>
 
-            <input type="text" formControlName="fabricante" placeholder="Ex: LG"
+            <input type="text" formControlName="localizacao" placeholder="Ex: Mezanino 04"
               class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
-            <p *ngIf="form.controls['fabricante']?.invalid && form.controls['fabricante']?.touched"
+            <p *ngIf="form.controls['localizacao']?.invalid && form.controls['localizacao']?.touched"
               class="text-xs text-red-400 mt-2">
-              fabricante é obrigatório
+              Localização é obrigatório
             </p>
           </div>
 
           <!-- CAPACIDADE -->
-          <div>
+          <!-- <div>
             <label class="block text-gray-700 font-medium mb-2">
               Capacidade (BTUs)
             </label>
@@ -80,7 +80,7 @@
               class="text-xs text-red-400 mt-2">
               Capacidade é obrigatório
             </p>
-          </div>
+          </div> -->
 
         </div>
       </div>

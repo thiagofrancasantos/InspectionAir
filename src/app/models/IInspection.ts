@@ -1,9 +1,9 @@
 export interface IInspections {
     id: string,
     tagEquipamento: string,
-    modelo: string,
-    fabricante: string,
-    capacidade: string,
+    tipo: string,
+    localizacao: string,
+    // capacidade: string,
     dataManutencao: Date,
     dataProximaManutencao: Date,
     responsavel: string,

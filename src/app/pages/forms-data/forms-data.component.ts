@@ -29,9 +29,9 @@ export class FormsDataComponent {
   ) {
     this.form = this.fb.group({
       tagEquipamento: ['', Validators.required],
-      modelo: ['', Validators.required],
-      fabricante: ['', Validators.required],
-      capacidade: ['', Validators.required],
+      tipo: ['', Validators.required],
+      localizacao: ['', Validators.required],
+      // capacidade: ['', Validators.required],
       dataManutencao: ['', Validators.required],
       dataProximaManutencao: ['', Validators.required],
       responsavel: ['', Validators.required],
@@ -48,9 +48,9 @@ export class FormsDataComponent {
     if (this.form.invalid) return;
 
     const { tagEquipamento,
-      modelo,
-      fabricante,
-      capacidade,
+      tipo,
+      localizacao,
+      // capacidade,
       dataManutencao,
       dataProximaManutencao,
       responsavel,
@@ -62,9 +62,9 @@ export class FormsDataComponent {
 
     this.inspectionService.saveData({
       tagEquipamento: tagEquipamento!,
-      modelo: modelo!,
-      fabricante: fabricante!,
-      capacidade: capacidade!,
+      tipo: tipo!,
+      localizacao: localizacao!,
+      // capacidade: capacidade!,
       dataManutencao: new Date(dataManutencao!),
       dataProximaManutencao: new Date(dataProximaManutencao!),
       responsavel: responsavel!,
