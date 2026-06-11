@@ -11,12 +11,12 @@
       </h1>
 
       <p class="text-gray-200 mt-2 text-lg">
-        Preencha os dados da inspeção do ar-condicionado.
+        Preencha os dados da inspeção do equipamento.
       </p>
     </div>
 
     <!-- FORM -->
-    <form class="p-10">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-10">
 
       <!-- INFORMAÇÕES DO EQUIPAMENTO -->
       <div class="mb-10">
@@ -32,11 +32,12 @@
               Tag do Equipamento
             </label>
 
-            <input
-              type="text"
-              placeholder="Ex: AC-1023"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
+            <input type="text" formControlName="tagEquipamento" placeholder="Ex: AC-1023"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+            <p *ngIf="form.controls['tagEquipamento']?.invalid && form.controls['tagEquipamento']?.touched"
+              class="text-xs text-red-400 mt-2">
+              Tag do equipamento é obrigatória
+            </p>
           </div>
 
           <!-- MODELO -->
@@ -45,11 +46,12 @@
               Modelo
             </label>
 
-            <input
-              type="text"
-              placeholder="Ex: Split Inverter"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
+            <input type="text" formControlName="modelo" placeholder="Ex: Split Inverter"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+            <p *ngIf="form.controls['modelo']?.invalid && form.controls['modelo']?.touched"
+              class="text-xs text-red-400 mt-2">
+              Modelo é obrigatório
+            </p>
           </div>
 
           <!-- FABRICANTE -->
@@ -58,11 +60,12 @@
               Fabricante
             </label>
 
-            <input
-              type="text"
-              placeholder="Ex: LG"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
+            <input type="text" formControlName="fabricante" placeholder="Ex: LG"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+            <p *ngIf="form.controls['fabricante']?.invalid && form.controls['fabricante']?.touched"
+              class="text-xs text-red-400 mt-2">
+              fabricante é obrigatório
+            </p>
           </div>
 
           <!-- CAPACIDADE -->
@@ -71,11 +74,12 @@
               Capacidade (BTUs)
             </label>
 
-            <input
-              type="number"
-              placeholder="Ex: 12000"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
+            <input type="text" formControlName="capacidade" placeholder="Ex: 12000"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+            <p *ngIf="form.controls['capacidade']?.invalid && form.controls['capacidade']?.touched"
+              class="text-xs text-red-400 mt-2">
+              Capacidade é obrigatório
+            </p>
           </div>
 
         </div>
@@ -89,28 +93,34 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-          <!-- DATA -->
+          <!-- DATA MANUTENÇÃO -->
           <div>
             <label class="block text-gray-700 font-medium mb-2">
               Data de Manutenção
             </label>
 
-            <input
-              type="date"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
+            <input type="date" formControlName="dataManutencao"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+
+            <p *ngIf="form.controls['dataManutencao'].touched && form.controls['dataManutencao'].invalid"
+              class="text-xs text-red-400 mt-2">
+              Data de manutenção é obrigatória
+            </p>
           </div>
 
-          <!-- DATA Da proxima Manutencao-->
+          <!-- DATA PROXIMA MANUTENÇÃO -->
           <div>
             <label class="block text-gray-700 font-medium mb-2">
-              Data da Proxima Manutenção
+              Data da Próxima Manutenção
             </label>
 
-            <input
-              type="date"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
+            <input type="date" formControlName="dataProximaManutencao"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+
+            <p *ngIf="form.controls['dataProximaManutencao'].touched && form.controls['dataProximaManutencao'].invalid"
+              class="text-xs text-red-400 mt-2">
+              Data da próxima manutenção é obrigatória
+            </p>
           </div>
 
           <!-- RESPONSÁVEL -->
@@ -119,11 +129,12 @@
               Responsável
             </label>
 
-            <input
-              type="text"
-              placeholder="Nome do técnico"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
+            <input type="text" formControlName="responsavel" placeholder="Nome do técnico"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+            <p *ngIf="form.controls['responsavel']?.invalid && form.controls['responsavel']?.touched"
+              class="text-xs text-red-400 mt-2">
+              Responsavel é obrigatório
+            </p>
           </div>
 
           <!-- STATUS -->
@@ -132,43 +143,37 @@
               Status do Equipamento
             </label>
 
-            <select
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            >
-              <option>Selecione</option>
-              <option>Operando Normalmente</option>
-              <option>Necessita Manutenção</option>
-              <option>Fora de Operação</option>
+            <select formControlName="statusEquipamento"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil">
+              <option value="">Selecione</option>
+              <option value="Operando Normalmente">Operando Normalmente</option>
+              <option value="Necessita Manutenção">Necessita Manutenção</option>
+              <option value="Fora de Operação">Fora de Operação</option>
             </select>
+
+            <p *ngIf="form.controls['statusEquipamento'].touched && form.controls['statusEquipamento'].invalid"
+              class="text-xs text-red-400 mt-2">
+              Status é obrigatório
+            </p>
           </div>
 
-          <!-- TEMPERATURA -->
-          <!-- <div>
-            <label class="block text-gray-700 font-medium mb-2">
-              Temperatura de Saída (°C)
-            </label>
-
-            <input
-              type="number"
-              placeholder="Ex: 18"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            />
-          </div> -->
-
-          <!-- TIPO MANUTENCAO -->
+          <!-- TIPO MANUTENÇÃO -->
           <div>
             <label class="block text-gray-700 font-medium mb-2">
               Tipo de Manutenção
             </label>
 
-            <select
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-            >
-              <option>Selecione</option>
-              <option>Preventiva</option>
-              <option>Corretiva</option>
-              <!-- <option>Fora de Operação</option> -->
+            <select formControlName="tipoManutencao"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil">
+              <option value="">Selecione</option>
+              <option value="Preventiva">Preventiva</option>
+              <option value="Corretiva">Corretiva</option>
             </select>
+
+            <p *ngIf="form.controls['tipoManutencao'].touched && form.controls['tipoManutencao'].invalid"
+              class="text-xs text-red-400 mt-2">
+              Tipo de manutenção é obrigatório
+            </p>
           </div>
 
         </div>
@@ -177,32 +182,30 @@
       <!-- OBSERVAÇÕES -->
       <div class="mb-10">
 
-        <h2 class="text-2xl font-semibold text-gray-800 mb-6 border-b pb-3">
-          Observações
-        </h2>
+        <textarea rows="5" formControlName="observacoes" placeholder="Descreva observações da inspeção..."
+          class="w-full rounded-2xl border border-gray-300 px-4 py-4 resize-none focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"></textarea>
 
-        <textarea
-          rows="5"
-          placeholder="Descreva observações da inspeção..."
-          class="w-full rounded-2xl border border-gray-300 px-4 py-4 resize-none focus:outline-none focus:ring-2 focus:ring-azulMediumJabil"
-        ></textarea>
+        <p *ngIf="form.controls['observacoes'].touched && form.controls['observacoes'].invalid"
+          class="text-xs text-red-400 mt-2">
+          Observações são obrigatórias
+        </p>
+      </div>
 
+      <!-- ALERTA SUCESSO -->
+      <div *ngIf="successMessage" class="mb-6 bg-green-100 border border-green-300 text-green-700 px-4 py-3 rounded-xl">
+        {{ successMessage }}
       </div>
 
       <!-- BOTÕES -->
       <div class="flex flex-col sm:flex-row gap-4 justify-end">
 
-        <button
-          type="button"
-          class="px-8 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-100 transition"
-        >
+        <button type="button"
+          class="px-8 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-100 transition">
           Cancelar
         </button>
 
-        <button
-          type="submit"
-          class="px-8 py-3 rounded-xl bg-azulEscuroJabil text-white font-semibold shadow-lg hover:bg-azulMediumJabil transition"
-        >
+        <button type="submit"
+          class="px-8 py-3 rounded-xl bg-azulEscuroJabil text-white font-semibold shadow-lg hover:bg-azulMediumJabil transition">
           Salvar Inspeção
         </button>
 
