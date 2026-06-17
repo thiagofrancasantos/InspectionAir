@@ -61,18 +61,35 @@
                         Buscar Equipamento
                     </label>
 
-                    <input type="text" placeholder="Buscar por Tag..." [(ngModel)]="searchTerm" (input)="filterByTag()"
+                    <input type="text" placeholder="Buscar por Tag..." [(ngModel)]="searchTerm" (input)="applyFilters()"
                         class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
                 </div>
 
                 <!-- DATA -->
-                <div>
-                    <label class="block text-gray-700 font-medium mb-2">
-                        Data
-                    </label>
+                <div class="grid grid-cols-2 gap-3">
 
-                    <input type="date"
-                        class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil" />
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-2">
+                            Data Inicial
+                        </label>
+
+                        <input type="date" [(ngModel)]="startDate" (change)="applyFilters()"
+                            class="w-full rounded-xl border border-gray-300 px-4 py-3">
+
+                    </div>
+
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-2">
+                            Data Final
+                        </label>
+
+                        <input type="date" [(ngModel)]="endDate" (change)="applyFilters()"
+                            class="w-full rounded-xl border border-gray-300 px-4 py-3">
+
+                    </div>
+
                 </div>
 
                 <!-- STATUS -->
@@ -81,12 +98,22 @@
                         Status
                     </label>
 
-                    <select
-                        class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-azulMediumJabil">
-                        <option>Todos</option>
-                        <option>Operando Normalmente</option>
-                        <option>Necessita Manutenção</option>
-                        <option>Fora de Operação</option>
+                    <select [(ngModel)]="selectedStatus" (change)="applyFilters()"
+                        class="w-full rounded-xl border border-gray-300 px-4 py-3">
+
+                        <option value="Todos">Todos</option>
+                        <option value="Operando Normalmente">
+                            Operando Normalmente
+                        </option>
+
+                        <option value="Necessita Manutenção">
+                            Necessita Manutenção
+                        </option>
+
+                        <option value="Fora de Operação">
+                            Fora de Operação
+                        </option>
+
                     </select>
                 </div>
 
@@ -136,7 +163,7 @@
                         <tr *ngFor="let item of filteredInspections" class="hover:bg-gray-50 transition">
 
                             <td class="px-6 py-5 font-medium text-gray-700">
-                                {{ item.dataManutencao }}
+                                {{ item.dataManutencao | date:'dd-MM-yyyy' }}
                             </td>
 
                             <td class="px-6 py-5 text-gray-600">

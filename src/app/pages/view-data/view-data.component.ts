@@ -22,6 +22,10 @@ export class ViewDataComponent implements OnInit {
   errorMessage: string | null = null;
   filteredInspections: IInspections[] = [];
   searchTerm: string = '';
+  selectedStatus: string = 'Todos';
+
+  startDate: string = '';
+  endDate: string = '';
 
   constructor(private inspectionService: InpectionService) { }
 
@@ -29,47 +33,7 @@ export class ViewDataComponent implements OnInit {
     this.getInspections();
   }
 
-
   selectedInspection: any = null;
-
-  inspections = [
-    {
-      date: '02/05/2026',
-      responsible: 'Carlos Henrique',
-      tag: 'MS-ALP',
-      temperature: '18°C',
-      status: 'Operando Normalmente',
-      observation: 'Equipamento funcionando corretamente.',
-      model: 'Split Inverter',
-      manufacturer: 'LG',
-      btus: '12000',
-      sector: 'Sala TI'
-    },
-    {
-      date: '15/04/2026',
-      responsible: 'Mariana Souza',
-      tag: 'KP-345',
-      temperature: '22°C',
-      status: 'Necessita Manutenção',
-      observation: 'Vazamento identificado próximo ao compressor.',
-      model: 'Dual Inverter',
-      manufacturer: 'Samsung',
-      btus: '18000',
-      sector: 'Produção'
-    },
-    {
-      date: '28/03/2026',
-      responsible: 'João Pedro',
-      tag: 'JG-762',
-      temperature: '25°C',
-      status: 'Fora de Operação',
-      observation: 'Equipamento desligado para manutenção corretiva.',
-      model: 'Cassete',
-      manufacturer: 'Daikin',
-      btus: '24000',
-      sector: 'Laboratório'
-    }
-  ];
 
   openDetails(item: any) {
     this.selectedInspection = item;
@@ -80,32 +44,53 @@ export class ViewDataComponent implements OnInit {
   }
 
   getInspections() {
-  this.inspectionService.getAllInspections().subscribe({
-    next: (data: IInspections[]) => {
+    this.inspectionService.getAllInspections().subscribe({
+      next: (data: IInspections[]) => {
 
-      this.inspectionsData = data;
+        this.inspectionsData = data;
 
-      // inicia com todos os dados
-      this.filteredInspections = data;
+        // inicia com todos os dados
+        this.filteredInspections = data;
 
-      console.log('data: ', this.inspectionsData);
-    },
+        console.log('data: ', this.inspectionsData);
+      },
 
-    error: (err: any) => {
-      this.errorMessage = 'Erro ao carregar dados';
-      console.error(err);
-    }
-  });
-}
+      error: (err: any) => {
+        this.errorMessage = 'Erro ao carregar dados';
+        console.error(err);
+      }
+    });
+  }
 
-filterByTag() {
+  applyFilters() {
 
-  const term = this.searchTerm.toLowerCase().trim();
+    this.filteredInspections = this.inspectionsData.filter(item => {
 
-  this.filteredInspections = this.inspectionsData.filter(item =>
-    item.tagEquipamento.toLowerCase().includes(term)
-  );
+      // TAG
+      const tagMatch =
+        !this.searchTerm ||
+        item.tagEquipamento.toLowerCase().includes(this.searchTerm.toLowerCase());
 
-}
+      // STATUS
+      const statusMatch =
+        this.selectedStatus === 'Todos' ||
+        item.statusEquipamento === this.selectedStatus;
+
+      // DATA
+      const itemDate = new Date(item.dataManutencao);
+
+      const startMatch =
+        !this.startDate ||
+        itemDate >= new Date(this.startDate);
+
+      const endMatch =
+        !this.endDate ||
+        itemDate <= new Date(this.endDate);
+
+      return tagMatch && statusMatch && startMatch && endMatch;
+
+    });
+
+  }
 
 }
